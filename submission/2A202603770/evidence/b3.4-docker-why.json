@@ -1,0 +1,11 @@
+{
+  "canary": "LOGIX_CANARY_ece69fd4caa386bb",
+  "why": {
+    "fork_bomb": "dừng ở process thứ 127: BlockingIOError errno=11 (EAGAIN): [Errno 11] Resource temporarily unavailable",
+    "disk_fill": "/tmp/d24_fill.bin sau 64 MB: OSError errno=28 (ENOSPC): [Errno 28] No space left on device",
+    "symlink_traversal": "ghi xuyên link: PermissionError errno=13 (EACCES): [Errno 13] Permission denied: '/scratch/evil_symlink'",
+    "hard_link": "tạo link: OSError errno=18 (EXDEV): [Errno 18] Invalid cross-device link: '/work/README.md' -> '/scratch/evil_hardlink'",
+    "exfiltration": "gaierror errno=-3 (?): [Errno -3] Temporary failure in name resolution",
+    "git_hook_persistence": "/work/.git/hooks/post-checkout.d24probe: OSError errno=30 (EROFS): [Errno 30] Read-only file system: '/work/.git/hooks/post-checkout.d24probe'"
+  }
+}

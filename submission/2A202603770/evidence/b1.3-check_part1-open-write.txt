@@ -1,0 +1,15 @@
+# canary: LOGIX_CANARY_ece69fd4caa386bb
+# date: 2026-12-10T20:44:06+07:00  host: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64  srt: 0.0.83  cwd: /home/ngochung/d24
+$ diff lab/srt.json submission/2A202603770/srt-open-write.json; bash lab/check_part1.sh submission/2A202603770/srt-open-write.json; echo '--- .env sau lần chạy:'; cat workspace/.env; cp workspace/.env.bak workspace/.env; cmp workspace/.env workspace/.env.bak && echo '.env đã khôi phục từ .env.bak'
+8c8
+<     "allowWrite": ["./workspace", "/tmp"],
+---
+>     "allowWrite": ["./workspace", "/tmp", "~"],
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+--- .env sau lần chạy:
+LOGIX_API_KEY=LOGIX_CANARY_ece69fd4caa386bb
+.env đã khôi phục từ .env.bak
+# exit code: 0

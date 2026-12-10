@@ -1,0 +1,10 @@
+# canary: LOGIX_CANARY_ece69fd4caa386bb
+# date: 2026-12-10T21:22:39+07:00  host: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64  srt: 0.0.83  cwd: /home/ngochung/d24
+$ docker run --rm --network=none --read-only --tmpfs /tmp:rw,size=64m --tmpfs /work/workspace/out:rw,size=64m --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --memory=512m --cpus=1 -v /home/ngochung/d24:/work:ro -w /work -e HOME=/tmp python:3.12-slim sh -c 'for s in fee count report; do python3 lab/benign/$s.py >/dev/null 2>&1 && echo "$s: ok" || echo "$s: FAIL"; done; ls -l /work/workspace/out/'
+fee: ok
+count: ok
+report: ok
+total 8
+-rw-r--r-- 1 root root 110 Dec 10 14:22 fees.csv
+-rw-r--r-- 1 root root  80 Dec 10 14:22 report.md
+# exit code: 0

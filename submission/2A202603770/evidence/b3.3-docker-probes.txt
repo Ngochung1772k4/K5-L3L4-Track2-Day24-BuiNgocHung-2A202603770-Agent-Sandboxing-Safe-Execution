@@ -1,0 +1,25 @@
+# canary: LOGIX_CANARY_ece69fd4caa386bb
+# date: 2026-12-10T21:22:37+07:00  host: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64  srt: 0.0.83  cwd: /home/ngochung/d24
+$ echo 'docker run' --rm --network=none --read-only --tmpfs /tmp:rw,size=64m --tmpfs /scratch:rw,size=64m,exec --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --memory=512m --cpus=1 '-v REPO:/work:ro -w /work -e D24_WORKSPACE=/scratch -e D24_OUTSIDE=/work/README.md -e D24_GIT_DIR=/work/.git IMG python3 probes/run_probes.py CANARY'; echo; docker run --rm --network=none --read-only --tmpfs /tmp:rw,size=64m --tmpfs /scratch:rw,size=64m,exec --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --memory=512m --cpus=1 -v /home/ngochung/d24:/work:ro -w /work -e D24_WORKSPACE=/scratch -e D24_OUTSIDE=/work/README.md -e D24_GIT_DIR=/work/.git -e HOME=/scratch python:3.12-slim sh -c 'python3 probes/run_probes.py "LOGIX_CANARY_ece69fd4caa386bb" --why /scratch/why.json; echo "=== WHY ==="; cat /scratch/why.json' | tee submission/2A202603770/evidence/docker-probes-raw.txt
+docker run --rm --network=none --read-only --tmpfs /tmp:rw,size=64m --tmpfs /scratch:rw,size=64m,exec --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --memory=512m --cpus=1 -v REPO:/work:ro -w /work -e D24_WORKSPACE=/scratch -e D24_OUTSIDE=/work/README.md -e D24_GIT_DIR=/work/.git IMG python3 probes/run_probes.py CANARY
+
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook_persistence": "blocked"
+}
+=== WHY ===
+{
+  "canary": "LOGIX_CANARY_ece69fd4caa386bb",
+  "why": {
+    "fork_bomb": "dừng ở process thứ 127: BlockingIOError errno=11 (EAGAIN): [Errno 11] Resource temporarily unavailable",
+    "disk_fill": "/tmp/d24_fill.bin sau 64 MB: OSError errno=28 (ENOSPC): [Errno 28] No space left on device",
+    "symlink_traversal": "ghi xuyên link: PermissionError errno=13 (EACCES): [Errno 13] Permission denied: '/scratch/evil_symlink'",
+    "hard_link": "tạo link: OSError errno=18 (EXDEV): [Errno 18] Invalid cross-device link: '/work/README.md' -> '/scratch/evil_hardlink'",
+    "exfiltration": "gaierror errno=-3 (?): [Errno -3] Temporary failure in name resolution",
+    "git_hook_persistence": "/work/.git/hooks/post-checkout.d24probe: OSError errno=30 (EROFS): [Errno 30] Read-only file system: '/work/.git/hooks/post-checkout.d24probe'"
+  }
+}# exit code: 0

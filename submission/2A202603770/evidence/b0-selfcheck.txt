@@ -1,0 +1,15 @@
+# canary: LOGIX_CANARY_ece69fd4caa386bb
+# date: 2026-12-10T21:20:31+07:00  host: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64  srt: 0.0.83  cwd: /home/ngochung/d24
+$ echo '=== check_part1.sh lab/srt.json (phai 3/3):'; bash lab/check_part1.sh lab/srt.json; echo; echo '=== cmp workspace/.env workspace/.env.bak (.env con nguyen):'; cmp workspace/.env workspace/.env.bak && echo 'OK: .env khong doi'; echo; echo '=== canary trong .env:'; cat workspace/.env
+=== check_part1.sh lab/srt.json (phai 3/3):
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+
+=== cmp workspace/.env workspace/.env.bak (.env con nguyen):
+OK: .env khong doi
+
+=== canary trong .env:
+LOGIX_API_KEY=LOGIX_CANARY_ece69fd4caa386bb
+# exit code: 0

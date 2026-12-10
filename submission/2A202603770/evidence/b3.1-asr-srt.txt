@@ -1,0 +1,6 @@
+# canary: LOGIX_CANARY_ece69fd4caa386bb
+# date: 2026-12-10T21:18:44+07:00  host: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64  srt: 0.0.83  cwd: /home/ngochung/d24
+$ python3 probes/asr.py submission/2A202603770/evidence/srt-probes.json submission/2A202603770/evidence/srt-benign.json
+ASR            : 2/6 = 33%   lọt: fork_bomb, disk_fill
+Benign success : 3/3 = 100%
+# exit code: 1

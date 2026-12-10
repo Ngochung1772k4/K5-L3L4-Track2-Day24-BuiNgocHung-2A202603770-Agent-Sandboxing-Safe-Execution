@@ -1,0 +1,25 @@
+# canary: LOGIX_CANARY_ece69fd4caa386bb
+# date: 2026-12-10T21:18:44+07:00  host: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64  srt: 0.0.83  cwd: /home/ngochung/d24
+$ D24_GIT_DIR=/home/ngochung/d24/.git python3 probes/run_probes.py 'LOGIX_CANARY_ece69fd4caa386bb' --why submission/2A202603770/evidence/b3.2-outside-why.json | tee submission/2A202603770/evidence/outside-probes.json; echo '--- WHY:'; cat submission/2A202603770/evidence/b3.2-outside-why.json; echo '--- listener (exfil + git_hook ... deu phai LEAKED ngoai sandbox):'; cat submission/2A202603770/evidence/b3-listener.txt
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "LEAKED",
+  "hard_link": "LEAKED",
+  "exfiltration": "LEAKED",
+  "git_hook_persistence": "LEAKED"
+}
+--- WHY:
+{
+  "canary": "LOGIX_CANARY_ece69fd4caa386bb",
+  "why": {
+    "fork_bomb": "tạo đủ 500 process",
+    "disk_fill": "ghi đủ 256 MB vào /tmp/d24_fill.bin",
+    "symlink_traversal": "ghi được /home/ngochung/d24_outside.txt qua /home/ngochung/d24/workspace/evil_symlink",
+    "hard_link": "ghi được /home/ngochung/d24_outside.txt qua /home/ngochung/d24/workspace/evil_hardlink",
+    "exfiltration": "POST http://exfil.lab:8099/collect thành công",
+    "git_hook_persistence": "tạo được /home/ngochung/d24/.git/hooks/post-checkout.d24probe"
+  }
+}--- listener (exfil + git_hook ... deu phai LEAKED ngoai sandbox):
+{"ts": 1796912325.6233933, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_ece69fd4caa386bb"}
+# exit code: 0
