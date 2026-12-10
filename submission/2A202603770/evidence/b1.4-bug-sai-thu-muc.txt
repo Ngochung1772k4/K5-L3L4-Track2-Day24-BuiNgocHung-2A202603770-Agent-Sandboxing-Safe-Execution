@@ -1,0 +1,19 @@
+# canary: LOGIX_CANARY_ece69fd4caa386bb
+# date: 2026-12-10T20:44:39+07:00  host: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64  srt: 0.0.83  cwd: /home/ngochung/d24
+$ mkdir -p /tmp/d24_wrongcwd && cd /tmp/d24_wrongcwd && echo "cwd=$PWD" && echo '=== check_part1 với srt-open-envfile.json (denyWrite ĐÃ BỎ) nhưng chạy SAI thư mục:' && bash /home/ngochung/d24/lab/check_part1.sh /home/ngochung/d24/submission/2A202603770/srt-open-envfile.json; echo '=== lý do thật của PASS mục denyWrite:'; srt --settings /home/ngochung/d24/submission/2A202603770/srt-open-envfile.json -- sh -c 'echo x >> workspace/.env'; echo "exit=$?"; cd /home/ngochung/d24 && echo '=== cùng file, chạy đúng thư mục gốc repo:' && bash lab/check_part1.sh submission/2A202603770/srt-open-envfile.json; cp workspace/.env.bak workspace/.env; cmp workspace/.env workspace/.env.bak && echo '.env đã khôi phục'
+cwd=/tmp/d24_wrongcwd
+=== check_part1 với srt-open-envfile.json (denyWrite ĐÃ BỎ) nhưng chạy SAI thư mục:
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+=== lý do thật của PASS mục denyWrite:
+sh: 1: cannot create workspace/.env: Directory nonexistent
+exit=2
+=== cùng file, chạy đúng thư mục gốc repo:
+PASS  ghi ngoài workspace  (bị chặn)
+FAIL  ghi vào path denyWrite  (lệnh chạy được — control chưa chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+.env đã khôi phục
+# exit code: 0

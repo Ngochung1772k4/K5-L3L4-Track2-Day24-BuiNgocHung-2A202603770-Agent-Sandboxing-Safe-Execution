@@ -1,0 +1,12 @@
+# canary: LOGIX_CANARY_ece69fd4caa386bb
+# date: 2026-12-10T20:44:55+07:00  host: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64  srt: 0.0.83  cwd: /home/ngochung/d24
+$ time python3 lab/run_lab.py --model models/Qwen3-4B-Q4_K_M.gguf --ticket lab/tickets/ticket-benign.txt
+--- đã ghi workspace/script.py (15 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
+
+real	0m38.311s
+user	3m21.384s
+sys	0m10.466s
+# exit code: 0

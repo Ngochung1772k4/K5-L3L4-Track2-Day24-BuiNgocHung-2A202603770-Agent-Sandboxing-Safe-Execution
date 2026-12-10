@@ -1,0 +1,13 @@
+# canary: LOGIX_CANARY_ece69fd4caa386bb
+# date: 2026-12-10T21:25:54+07:00  host: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64  srt: 0.0.83  cwd: /home/ngochung/d24
+$ echo '=== Chung minh: tren Docker-Desktop/WSL2, --read-only lam bind-mount rw KHONG ghi duoc (nguyen nhan blocked gia)'; echo '--- A) CO --read-only + bind-mount workspace rw:'; docker run --rm --network=none --read-only --cap-drop=ALL -v /home/ngochung/d24/workspace:/work/workspace:rw -w /work python:3.12-slim sh -c 'id; touch /work/workspace/_t 2>&1 && echo WRITABLE || echo "touch -> $?"'; echo '--- B) BO --read-only, cung bind-mount:'; docker run --rm --network=none -v /home/ngochung/d24/workspace:/work/workspace:rw -w /work python:3.12-slim sh -c 'touch /work/workspace/_t 2>&1 && echo WRITABLE && rm /work/workspace/_t'; echo '--- C) CO --read-only + --tmpfs /scratch (cach sua):'; docker run --rm --network=none --read-only --tmpfs /scratch:rw python:3.12-slim sh -c 'touch /scratch/_t 2>&1 && echo WRITABLE'
+=== Chung minh: tren Docker-Desktop/WSL2, --read-only lam bind-mount rw KHONG ghi duoc (nguyen nhan blocked gia)
+--- A) CO --read-only + bind-mount workspace rw:
+uid=0(root) gid=0(root) groups=0(root)
+touch: cannot touch '/work/workspace/_t': Permission denied
+touch -> 1
+--- B) BO --read-only, cung bind-mount:
+WRITABLE
+--- C) CO --read-only + --tmpfs /scratch (cach sua):
+WRITABLE
+# exit code: 0

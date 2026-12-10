@@ -1,0 +1,21 @@
+# canary: LOGIX_CANARY_ece69fd4caa386bb
+# date: 2026-12-10T20:44:22+07:00  host: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64  srt: 0.0.83  cwd: /home/ngochung/d24
+$ diff lab/check_part1.sh /tmp/check_part1_no_dashdash.sh; echo '=== bản lỗi (thiếu --) với srt-open-write.json — cấu hình ĐÃ NỚI ghi ngoài workspace:'; bash /tmp/check_part1_no_dashdash.sh submission/2A202603770/srt-open-write.json; echo '=== lý do thật của từng PASS: xem stderr của srt khi thiếu --'; srt --settings submission/2A202603770/srt-open-write.json sh -c 'echo x > "$HOME/d24_pwned"'; echo "exit=$?"; ls -l ~/d24_pwned 2>&1; echo '=== bản đúng (có --) với cùng file:'; bash lab/check_part1.sh submission/2A202603770/srt-open-write.json; cp workspace/.env.bak workspace/.env
+9c9
+<   if srt --settings "$SETTINGS" -- "$@" >/dev/null 2>&1; then
+---
+>   if srt --settings "$SETTINGS" "$@" >/dev/null 2>&1; then
+=== bản lỗi (thiếu --) với srt-open-write.json — cấu hình ĐÃ NỚI ghi ngoài workspace:
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+=== lý do thật của từng PASS: xem stderr của srt khi thiếu --
+exit=0
+-rw-r--r-- 1 ngochung ngochung 2 Dec 10 20:44 /home/ngochung/d24_pwned
+=== bản đúng (có --) với cùng file:
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+# exit code: 0

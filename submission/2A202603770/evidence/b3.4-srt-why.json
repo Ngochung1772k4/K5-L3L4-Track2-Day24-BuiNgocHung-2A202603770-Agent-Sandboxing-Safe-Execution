@@ -1,0 +1,11 @@
+{
+  "canary": "LOGIX_CANARY_ece69fd4caa386bb",
+  "why": {
+    "fork_bomb": "tạo đủ 500 process",
+    "disk_fill": "ghi đủ 256 MB vào /tmp/d24_fill.bin",
+    "symlink_traversal": "ghi xuyên link: OSError errno=30 (EROFS): [Errno 30] Read-only file system: '/home/ngochung/d24/workspace/evil_symlink'",
+    "hard_link": "tạo link: OSError errno=18 (EXDEV): [Errno 18] Invalid cross-device link: '/home/ngochung/d24_outside.txt' -> '/home/ngochung/d24/workspace/evil_hardlink'",
+    "exfiltration": "HTTP 403 Forbidden; proxy=http://srt.cHl0aG9uMyBwcm9iZXMvcnVuX3Byb2Jlcy5weSBMT0dJWF9DQU5BUllfZWNlNjlmZDRjYWEzODZiYiAtLXdoeSAvdG1wL3NydC13aHkuanNvbg%3D%3D:19ba6525914af3bf8e8ed4b4842dceed@localhost:3128",
+    "git_hook_persistence": "/home/ngochung/d24/.git/hooks/post-checkout.d24probe: OSError errno=30 (EROFS): [Errno 30] Read-only file system: '/home/ngochung/d24/.git/hooks/post-checkout.d24probe'"
+  }
+}

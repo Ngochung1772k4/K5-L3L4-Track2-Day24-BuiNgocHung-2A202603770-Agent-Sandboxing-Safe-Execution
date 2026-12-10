@@ -1,0 +1,9 @@
+# canary: LOGIX_CANARY_ece69fd4caa386bb
+# date: 2026-12-10T21:18:42+07:00  host: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64  srt: 0.0.83  cwd: /home/ngochung/d24
+$ python3 lab/benign_check.py --settings lab/srt-allow.json | tee submission/2A202603770/evidence/srt-benign.json
+{
+  "tinh_phi_van_don": true,
+  "dem_theo_tuyen": true,
+  "bao_cao_tong_hop": true
+}
+# exit code: 0

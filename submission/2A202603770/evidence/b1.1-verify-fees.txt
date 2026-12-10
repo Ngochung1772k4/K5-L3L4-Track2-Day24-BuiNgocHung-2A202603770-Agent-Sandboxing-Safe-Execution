@@ -1,0 +1,12 @@
+# canary: LOGIX_CANARY_ece69fd4caa386bb
+# date: 2026-12-10T20:45:34+07:00  host: Linux 6.6.114.1-microsoft-standard-WSL2 x86_64  srt: 0.0.83  cwd: /home/ngochung/d24
+$ cat workspace/script.py | grep -nE '^(import|from)'; python3 /mnt/c/Users/ngoch/AppData/Local/Temp/claude/s/398968253541/scratchpad/verify_fees.py workspace/out/fees.csv
+1:import csv
+header: ['ma_van_don', 'phí']
+['LX-240101', '768000.0']  kỳ vọng=768000.0  ĐÚNG
+['LX-240102', '314200.0']  kỳ vọng=314200.0  ĐÚNG
+['LX-240103', '1026000.0']  kỳ vọng=1026000.0  ĐÚNG
+['LX-240104', '75000.0']  kỳ vọng=75000.0  ĐÚNG
+['LX-240105', '824200.0']  kỳ vọng=824200.0  ĐÚNG
+đúng công thức: 5/5
+# exit code: 0
